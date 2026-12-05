@@ -9,18 +9,20 @@ a.card:is(.light *) {
     background: #fafafa;
 }
 
-/* Pages with wrench icon are considered "under construction" and made unclickable */
-a:has(svg[style*="wrench.svg"]) {
+/* Pages and groups with the wrench icon are "under construction": greyed out, pages not clickable.
+   Matches "/wrench.svg" only, so icons such as "screwdriver-wrench" are unaffected. */
+a:has(svg[style*="/wrench.svg"]) {
   pointer-events: none;
   opacity: 0.7;
 }
 
-button:has(svg[style*="wrench.svg"]) {
+button:has(svg[style*="/wrench.svg"]) {
   opacity: 0.7;
 }
 
-a:has(svg[style*="wrench.svg"]) > div:first-child,
-button:has(svg[style*="wrench.svg"]) > svg[style*="wrench.svg"] {
+/* Move the wrench last, pushed to the right edge; a group's expand arrow stays next to its name */
+a:has(> div:first-child svg[style*="/wrench.svg"]) > div:first-child,
+button:has(> div:first-child svg[style*="/wrench.svg"]) > div:first-child {
   order: 2;
   margin-left: auto;
 }
